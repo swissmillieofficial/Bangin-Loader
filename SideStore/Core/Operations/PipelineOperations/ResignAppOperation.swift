@@ -41,6 +41,10 @@ final class ResignAppOperation: BasePipelineOperation<InstallAppOperationContext
         let appBundleURL = try await self.prepareAppBundle(for: appBundle, profiles: profiles, appexBundleIds: context.appexBundleIds ?? [:])
         
         self.setProgress(40)
+
+        if UserDefaults.standard.isMemoryIncreaseEnabled {
+            self.injectMemoryIncreaseEntitlement(intoAppBundleAt: appBundleURL, profiles: profiles)
+        }
         
         let resignedAppURL = try await self.resignAppBundle(at: appBundleURL, team: team, certificate: certificate, profiles: Array(profiles.values))
         guard let resignedAppBundle = ALTApplication(fileURL: resignedAppURL) else {
@@ -192,6 +196,28 @@ final class ResignAppOperation: BasePipelineOperation<InstallAppOperationContext
         let signer = ALTSigner(team: team, certificate: certificate)
         try await signer.signApp(at: fileURL, provisioningProfiles: profiles, progress: nil)
         return fileURL
+    }
+
+    /// SideSign keeps a profile entitlement only when the app binary already declares it.
+    /// Inject the Increased Memory Limit key before resigning so the signed app can receive it.
+    /// If the provisioning profile cannot grant the entitlement (common with free Apple IDs),
+    /// signing continues and the entitlement is omitted.
+    private func injectMemoryIncreaseEntitlement(intoAppBundleAt appBundleURL: URL, profiles: [String: ALTProvisioningProfile]) {
+        guard let appBundle = ALTApplication(fileURL: appBundleURL) else { return }
+
+        for bundle in appBundle.allAppBundles {
+            let profile = profiles[bundle.bundleIdentifier] ?? profiles.values.first
+            let profileHasEntitlement = profile?.entitlements[OperationEntitlements.increasedMemoryLimitKey] != nil
+            if !profileHasEntitlement {
+                self.debugLog("[ResignAppOperation] Provisioning profile for \(bundle.bundleIdentifier) does not include Increased Memory Limit; leaving the entitlement omitted.")
+                continue
+            }
+
+            MachOEntitlementsPatcher.injectBooleanEntitlement(
+                OperationEntitlements.increasedMemoryLimitKey,
+                intoAppBundleAt: bundle.fileURL
+            )
+        }
     }
     
     private func removeMissingAppExtensionReferences(from appBundle: ALTApplication) throws {

@@ -10,9 +10,22 @@ import Foundation
 import SideSign
 
 struct OperationEntitlements {
-    static let defaultAdditionalEntitlements: [ALTEntitlement: any Sendable] = [
-        .increasedDebuggingMemoryLimit  : ALTEntitlement.increasedDebuggingMemoryLimit,
-        .increasedMemoryLimit           : ALTEntitlement.increasedMemoryLimit,
-        .extendedVirtualAddressing      : ALTEntitlement.extendedVirtualAddressing
-    ]
+    static let increasedMemoryLimitKey = "com.apple.developer.kernel.increased-memory-limit"
+
+    static var defaultAdditionalEntitlements: [ALTEntitlement: any Sendable] {
+        currentAdditionalEntitlements
+    }
+
+    static var currentAdditionalEntitlements: [ALTEntitlement: any Sendable] {
+        var entitlements: [ALTEntitlement: any Sendable] = [
+            .increasedDebuggingMemoryLimit  : ALTEntitlement.increasedDebuggingMemoryLimit,
+            .extendedVirtualAddressing      : ALTEntitlement.extendedVirtualAddressing
+        ]
+
+        if UserDefaults.standard.isMemoryIncreaseEnabled {
+            entitlements[.increasedMemoryLimit] = true
+        }
+
+        return entitlements
+    }
 }

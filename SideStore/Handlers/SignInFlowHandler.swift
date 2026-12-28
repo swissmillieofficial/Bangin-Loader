@@ -1,9 +1,9 @@
 //
 //  SignInFlowHandler.swift
-//  SideStore
+//  Bangin'Loader
 //
 //  Created by Magesh K on 8/9/26.
-//  Copyright © 2026 SideStore. All rights reserved.
+//  Copyright © 2026 Bangin'Loader. All rights reserved.
 //
 
 import UIKit
@@ -464,7 +464,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 if teamType == .free {
                     let warningAlert = UIAlertController(
                         title: NSLocalizedString("Warning", comment: ""),
-                        message: NSLocalizedString("SideStore cannot manage the existing certificate without owning its private key. The apps signed with the existing certificate will expire soon unless they are resigned and renewed explicitly by SideStore.", comment: ""),
+                        message: NSLocalizedString("Bangin'Loader cannot manage the existing certificate without owning its private key. The apps signed with the existing certificate will expire soon unless they are resigned and renewed explicitly by Bangin'Loader.", comment: ""),
                         preferredStyle: .alert
                     )
                     warningAlert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in

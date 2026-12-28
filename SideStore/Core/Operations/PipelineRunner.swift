@@ -319,7 +319,7 @@ final class PipelineRunner: Sendable
             dbBackgroundContext: group.dbContext,
             sharedContext: group.sharedContext,
             handler: handler,
-            additionalEntitlements: defaultEntitlements,
+            additionalEntitlements: OperationEntitlements.currentAdditionalEntitlements,
             activeSigningCertificate: CertificateManager.shared.activeCertificate?.certificate
         )
         context.isCellularRefreshGroup = group.isCellularRefreshGroup

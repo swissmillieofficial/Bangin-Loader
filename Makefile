@@ -172,7 +172,10 @@ COMMON_BUILD_SETTINGS = \
 	-project AltStore.xcodeproj \
 	-scheme SideStore \
 	-sdk iphoneos \
+	-destination "generic/platform=iOS" \
 	-configuration $(BUILD_CONFIG) \
+	ARCHS=arm64 \
+	ONLY_ACTIVE_ARCH=NO \
 	CODE_SIGNING_REQUIRED=NO \
 	AD_HOC_CODE_SIGNING_ALLOWED=YES \
 	CODE_SIGNING_ALLOWED=NO \
@@ -272,8 +275,9 @@ ipa:
 	@echo "fake-signing sidestore"
 	mkdir -p Payload/SideStore.app
 	cp -R SideStore.xcarchive/Products/Applications/SideStore.app/ Payload/SideStore.app/
-	rm -f     SideStore.ipa
+	rm -f     SideStore.ipa BanginLoader.ipa
 	zip -r SideStore.ipa Payload
+	cp SideStore.ipa BanginLoader.ipa
 	rm -rf Payload*/
 
 # Global Variables
@@ -384,4 +388,5 @@ clean-sidebackup:
 
 clean: clean-sidebackup
 	@rm -rf SideStore.ipa
+	@rm -rf BanginLoader.ipa
 	@rm -rf build/

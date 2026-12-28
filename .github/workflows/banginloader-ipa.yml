@@ -1,0 +1,79 @@
+name: BanginLoader unsigned IPA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: banginloader-ipa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned BanginLoader.ipa
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Select newest installed Xcode
+        run: |
+          set -euo pipefail
+          newest_app=""
+          newest_ver="0"
+          shopt -s nullglob
+          for app in /Applications/Xcode*.app; do
+            ver="$("$app/Contents/Developer/usr/bin/xcodebuild" -version 2>/dev/null | awk '/^Xcode / { print $2 }')"
+            if [ -z "$ver" ]; then
+              continue
+            fi
+            echo "Found $app (Xcode $ver)"
+            if [ "$(printf '%s\n%s\n' "$newest_ver" "$ver" | sort -V | tail -n 1)" = "$ver" ]; then
+              newest_ver="$ver"
+              newest_app="$app"
+            fi
+          done
+          if [ -z "$newest_app" ]; then
+            echo "No Xcode installation found under /Applications"
+            ls -la /Applications || true
+            exit 1
+          fi
+          echo "Selecting $newest_app (Xcode $newest_ver)"
+          sudo xcode-select -s "$newest_app/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | sed -n '1,40p'
+
+      - name: Install packaging tools
+        run: brew install ldid
+
+      - name: Build unsigned IPA
+        run: |
+          set -euo pipefail
+          # Match SideStore's existing unsigned IPA build flags.
+          # Cross-compile the iOS arm64 app from the Intel runner.
+          make -B build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+          make fakesign
+          make ipa
+          if [ -f BanginLoader.ipa ]; then
+            echo "BanginLoader.ipa is ready"
+          elif [ -f SideStore.ipa ]; then
+            cp SideStore.ipa BanginLoader.ipa
+          else
+            echo "IPA was not produced"
+            exit 1
+          fi
+          ls -lh BanginLoader.ipa
+          unzip -l BanginLoader.ipa | head
+
+      - name: Upload BanginLoader.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: BanginLoader.ipa
+          path: BanginLoader.ipa
+          if-no-files-found: error

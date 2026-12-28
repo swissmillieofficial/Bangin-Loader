@@ -1,9 +1,9 @@
 //
 //  SplashView.swift
-//  SideStore
+//  Bangin'Loader
 //
 //  Created by Magesh K on 14/8/26.
-//  Copyright © 2026 SideStore. All rights reserved.
+//  Copyright © 2026 Bangin'Loader. All rights reserved.
 //
 
 import SwiftUI
@@ -49,7 +49,7 @@ struct SplashView: View {
                         isBreathing = true
                     }
 
-                Text(Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "SideStore")
+                Text(Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Bangin'Loader")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundColor(.primary)
 

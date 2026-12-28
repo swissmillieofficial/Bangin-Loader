@@ -1,9 +1,9 @@
 //
 //  ThemePickerView.swift
-//  SideStore
+//  Bangin'Loader
 //
 //  Created by Magesh K on 9/8/26.
-//  Copyright © 2026 SideStore. All rights reserved.
+//  Copyright © 2026 Bangin'Loader. All rights reserved.
 //
 
 import SwiftUI
@@ -61,7 +61,7 @@ struct ThemePickerView: View {
             VStack(spacing: 16) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("SideStore")
+                        Text("Bangin'Loader")
                             .font(.system(size: 18, weight: .bold))
                             .foregroundColor(.white)
                         Text("v0.6.0 • Installed")
@@ -234,7 +234,7 @@ struct ThemePickerView: View {
         }) {
             HStack {
                 Spacer()
-                Text("Reset to SideStore Classic")
+                Text("Reset to Bangin'Loader Classic")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.red)
                 Spacer()
