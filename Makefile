@@ -172,7 +172,10 @@ COMMON_BUILD_SETTINGS = \
 	-project AltStore.xcodeproj \
 	-scheme SideStore \
 	-sdk iphoneos \
+	-destination "generic/platform=iOS" \
 	-configuration $(BUILD_CONFIG) \
+	ARCHS=arm64 \
+	ONLY_ACTIVE_ARCH=NO \
 	CODE_SIGNING_REQUIRED=NO \
 	AD_HOC_CODE_SIGNING_ALLOWED=YES \
 	CODE_SIGNING_ALLOWED=NO \
