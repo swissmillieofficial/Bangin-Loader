@@ -64,7 +64,7 @@ final class TabBarController: UITabBarController
     private var navigationControllersByIdentifier = [String: UINavigationController]()
     
     /// Experimental: the system only lets users drag-reorder sidebar rows that live inside a `UITabGroup`
-    /// with `allowsReordering`. The cost is that the tab bar layout then shows one "SideStore" tab (with a menu)
+    /// with `allowsReordering`. The cost is that the tab bar layout then shows one "Bangin'Loader" tab (with a menu)
     /// plus Settings, instead of five tabs. Set to false to go back to five flat tabs.
     private static var usesSidebarTabGroup: Bool { UserDefaults.standard.usesSidebarTabGroup }
     private static let usesUITabs = true
@@ -269,7 +269,7 @@ private extension TabBarController
             defaults.synchronize()
             
             // All five tabs, Settings included, are children so every one of them can be dragged in the sidebar.
-            let group = UITabGroup(title: "SideStore",
+            let group = UITabGroup(title: "Bangin'Loader",
                                    image: UIImage(systemName: "square.grid.2x2"),
                                    identifier: "group.main",
                                    children: tabs) { [weak self] _ in

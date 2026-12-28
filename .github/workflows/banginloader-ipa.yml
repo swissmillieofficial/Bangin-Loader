@@ -1,0 +1,52 @@
+name: BanginLoader unsigned IPA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: banginloader-ipa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build unsigned BanginLoader.ipa
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Install packaging tools
+        run: brew install ldid
+
+      - name: Build unsigned IPA
+        run: |
+          set -euo pipefail
+          # Match SideStore's existing unsigned IPA build flags.
+          make -B build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          make fakesign
+          make ipa
+          if [ -f BanginLoader.ipa ]; then
+            echo "BanginLoader.ipa is ready"
+          elif [ -f SideStore.ipa ]; then
+            cp SideStore.ipa BanginLoader.ipa
+          else
+            echo "IPA was not produced"
+            exit 1
+          fi
+          ls -lh BanginLoader.ipa
+
+      - name: Upload BanginLoader.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: BanginLoader.ipa
+          path: BanginLoader.ipa
+          if-no-files-found: error

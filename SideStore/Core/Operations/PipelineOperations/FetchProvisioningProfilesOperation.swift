@@ -295,6 +295,21 @@ private extension FetchProvisioningProfilesOperation{
             return updated
         } catch {
             self.debugLog("[FetchProvisioningProfiles] Failed to update features for App ID \(appID.bundleIdentifier). \(error.localizedDescription)")
+            if targetFeatures[.increasedMemoryLimit] != nil {
+                self.debugLog("[FetchProvisioningProfiles] Retrying App ID update without Increased Memory Limit so install/refresh can continue.")
+                var fallbackFeatures = targetFeatures
+                fallbackFeatures[.increasedMemoryLimit] = "false"
+                var fallbackAppID = appID
+                fallbackAppID.features = fallbackFeatures
+                do {
+                    let updated = try await DeveloperPortalProxy.shared.updateAppID(fallbackAppID, team: team)
+                    self.verboseLog("[FetchProvisioningProfiles] Updated features for App ID \(updated.bundleIdentifier) without Increased Memory Limit.")
+                    return updated
+                } catch {
+                    self.debugLog("[FetchProvisioningProfiles] Fallback App ID update also failed. \(error.localizedDescription)")
+                    throw error
+                }
+            }
             throw error
         }
     }

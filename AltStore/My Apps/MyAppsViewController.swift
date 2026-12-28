@@ -543,7 +543,7 @@ private extension MyAppsViewController
             
             var versionText = latestSupportedVersion.localizedVersion
 
-            // If the app is SideStore itself, remove the build number to save space
+            // If the app is Bangin'Loader itself, remove the build number to save space
             if app.bundleIdentifier == Bundle.Info.appbundleIdentifier,
                let version = SemanticVersion(latestSupportedVersion.version)
             {
@@ -781,7 +781,7 @@ private extension MyAppsViewController
         }
         catch
         {
-            debugLog("[SideStore] Failed to fetch updates: \(error)")
+            debugLog("[Bangin'Loader] Failed to fetch updates: \(error)")
         }
     }
 }
@@ -850,7 +850,7 @@ private extension MyAppsViewController
         }
         catch
         {
-            debugLog("[SideStore] Failed to refetch updates after release track change: \(error)")
+            debugLog("[Bangin'Loader] Failed to refetch updates after release track change: \(error)")
         }
         
         self.collectionView.reloadData()
@@ -1606,7 +1606,7 @@ private extension MyAppsViewController
         let appName = installedApp.name
         let title = String(format: NSLocalizedString("Delete “%@”?", comment: ""), appName)
         
-        let message = String(format: NSLocalizedString("This will remove “%@” from SideStore and erase any backup data for this app.", comment: ""), appName)
+        let message = String(format: NSLocalizedString("This will remove “%@” from Bangin'Loader and erase any backup data for this app.", comment: ""), appName)
         
         let contentVC = DeleteAppAlertViewController()
         
@@ -1685,7 +1685,7 @@ private extension MyAppsViewController
     
     func remove(_ installedApp: InstalledApp)
     {
-        let title = String(format: NSLocalizedString("Remove “%@” from SideStore?", comment: ""), installedApp.name)
+        let title = String(format: NSLocalizedString("Remove “%@” from Bangin'Loader?", comment: ""), installedApp.name)
         let message: String
         
         if UserDefaults.standard.isLegacyDeactivationSupported
@@ -1720,7 +1720,7 @@ private extension MyAppsViewController
         debugLog("[UI] User clicked 'Back Up' for app: \(installedApp.bundleIdentifier)")
         Task { @MainActor in
             let title = NSLocalizedString("Start Backup?", comment: "")
-            let message = NSLocalizedString("This will replace any previous backups. Please leave SideStore open until the backup is complete.", comment: "")
+            let message = NSLocalizedString("This will replace any previous backups. Please leave Bangin'Loader open until the backup is complete.", comment: "")
 
             let alertController = UIAlertController(title: title, message: message, preferredStyle: .actionSheet)
             alertController.addAction(.cancel)
@@ -2082,7 +2082,7 @@ private extension MyAppsViewController
                         }
                         catch
                         {
-                            debugLog("[SideStore] Failed to assign error \(sanitizedError.localizedErrorCode) to source \(sourceID). \(error)")
+                            debugLog("[Bangin'Loader] Failed to assign error \(sanitizedError.localizedErrorCode) to source \(sourceID). \(error)")
                         }
                     }
                     

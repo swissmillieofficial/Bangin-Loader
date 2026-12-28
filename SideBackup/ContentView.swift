@@ -3,7 +3,7 @@
 //  SideBackup
 //
 //  Created by Magesh K on 2/7/26.
-//  Copyright © 2026 SideStore. All rights reserved.
+//  Copyright © 2026 Bangin'Loader. All rights reserved.
 //
 
 import SwiftUI
@@ -61,7 +61,7 @@ struct ContentView: View {
                         .foregroundColor(Color("Text"))
                         .multilineTextAlignment(.center)
                     
-                    Text(String(format: NSLocalizedString("Resign (or) Active %@ in SideStore to continue using it.", comment: ""),
+                    Text(String(format: NSLocalizedString("Resign (or) Active %@ in Bangin'Loader to continue using it.", comment: ""),
                                 Bundle.main.appName ?? NSLocalizedString("this app", comment: "")))
                         .font(.body)
                         .foregroundColor(Color("Text"))

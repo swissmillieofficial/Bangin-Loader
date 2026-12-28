@@ -272,8 +272,9 @@ ipa:
 	@echo "fake-signing sidestore"
 	mkdir -p Payload/SideStore.app
 	cp -R SideStore.xcarchive/Products/Applications/SideStore.app/ Payload/SideStore.app/
-	rm -f     SideStore.ipa
+	rm -f     SideStore.ipa BanginLoader.ipa
 	zip -r SideStore.ipa Payload
+	cp SideStore.ipa BanginLoader.ipa
 	rm -rf Payload*/
 
 # Global Variables
@@ -384,4 +385,5 @@ clean-sidebackup:
 
 clean: clean-sidebackup
 	@rm -rf SideStore.ipa
+	@rm -rf BanginLoader.ipa
 	@rm -rf build/

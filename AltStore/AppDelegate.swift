@@ -147,7 +147,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         }
 
         // Recreate Database if requested
-        // NOTE: Userdefaults are local to the SideStore.app sandbox and are not shared
+        // NOTE: Userdefaults are local to the Bangin'Loader.app sandbox and are not shared
         if UserDefaults.standard.recreateDatabaseOnNextStart{
             // reset the state
             UserDefaults.standard.recreateDatabaseOnNextStart = false
@@ -227,7 +227,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
             }
             catch
             {
-                debugLog("[SideStore] Failed to purge logged errors before \(midnightOneMonthAgo). \(error)")
+                debugLog("[Bangin'Loader] Failed to purge logged errors before \(midnightOneMonthAgo). \(error)")
             }
         }
              
@@ -416,7 +416,7 @@ extension AppDelegate
             
             let content = UNMutableNotificationContent()
             content.title = NSLocalizedString("App Refresh Tip", comment: "")
-            content.body = NSLocalizedString("The more you open SideStore, the more chances it's given to refresh apps in the background.", comment: "")
+            content.body = NSLocalizedString("The more you open Bangin'Loader, the more chances it's given to refresh apps in the background.", comment: "")
             
             let request = UNNotificationRequest(identifier: "background-refresh-reminder5", content: content, trigger: trigger)
             UNUserNotificationCenter.current().add(request)
@@ -550,7 +550,7 @@ private extension AppDelegate
                     }
                     else
                     {
-                        content.title = NSLocalizedString("SideStore News", comment: "")
+                        content.title = NSLocalizedString("Bangin'Loader News", comment: "")
                     }
                     
                     content.body = newsItem.title
@@ -682,7 +682,7 @@ private extension AppDelegate {
         debugLog("[AppDelegate] reconcileSelfReinstallation: Current BundlePath: '\(currBundlePath)', Last BundlePath: '\(lastBundlePath ?? "nil")'")
         
         if let lastBundlePath, currBundlePath != lastBundlePath {
-            debugLog("[AppDelegate] reconcileSelfReinstallation: App reinstallation confirmed (BundlePath changed)! Applying staged updates to SideStore app in database.")
+            debugLog("[AppDelegate] reconcileSelfReinstallation: App reinstallation confirmed (BundlePath changed)! Applying staged updates to Bangin'Loader app in database.")
             let context = DatabaseManager.shared.persistentContainer.newBackgroundContext()
             context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
             

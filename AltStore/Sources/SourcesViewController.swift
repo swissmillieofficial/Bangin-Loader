@@ -76,7 +76,7 @@ final class SourcesViewController: UICollectionViewController
         self.placeholderView = PlaceholderView(frame: .zero)
         self.placeholderView.translatesAutoresizingMaskIntoConstraints = false
         self.placeholderView.textLabel.text = NSLocalizedString("Add More Sources!", comment: "")
-        self.placeholderView.detailTextLabel.text = NSLocalizedString("Sources determine what apps are available in SideStore. The more sources you add, the better your SideStore experience will be.\n\nDon’t know where to start? Try adding one of our Recommended Sources!", comment: "")
+        self.placeholderView.detailTextLabel.text = NSLocalizedString("Sources determine what apps are available in Bangin'Loader. The more sources you add, the better your Bangin'Loader experience will be.\n\nDon’t know where to start? Try adding one of our Recommended Sources!", comment: "")
         self.placeholderView.detailTextLabel.textAlignment = .natural
         backgroundView.addSubview(self.placeholderView)
         
@@ -236,7 +236,7 @@ private extension SourcesViewController
     
     func makeDataSource() -> FetchedResultsCollectionViewPrefetchingDataSource<Source, UIImage>
     {
-        // TODO: @mahee96: Need implementation to keep SideStore-Official source always on top
+        // TODO: @mahee96: Need implementation to keep Bangin'Loader-Official source always on top
         let fetchRequest = Source.fetchRequest() as NSFetchRequest<Source>
         fetchRequest.returnsObjectsAsFaults = false
         fetchRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Source.name, ascending: true),
@@ -396,7 +396,7 @@ private extension SourcesViewController
                     case .failure(let error) where error is CancellationError: break
                         
                     case .failure(var error as SourceError):
-                        let title = String(format: NSLocalizedString("“%@” could not be added to SideStore.", comment: ""), error.$source.name)
+                        let title = String(format: NSLocalizedString("“%@” could not be added to Bangin'Loader.", comment: ""), error.$source.name)
                         error.errorTitle = title
                         self.present(error)
                         
